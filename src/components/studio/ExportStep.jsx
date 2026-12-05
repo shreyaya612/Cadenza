@@ -39,7 +39,7 @@ export default function ExportStep({
     >
       <div className="step-header">
         <div>
-          <span className="eyebrow eyebrow-gold">Step 04 / Ready to Download</span>
+          <span className="eyebrow eyebrow-sienna">Step 04 / Ready to Download</span>
           <h2>Export your musical files</h2>
           <p className="hint">
             Rendered at <strong>{settings.tempo}% tempo</strong> and{' '}

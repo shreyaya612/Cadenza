@@ -193,7 +193,7 @@ export default function Studio() {
       <section className="studio-banner">
         <div className="container">
           <div className="studio-banner-copy">
-            <span className="eyebrow eyebrow-gold">Cadenza Workspace</span>
+            <span className="eyebrow eyebrow-coral">Cadenza Workspace</span>
             <h1>Piano Score Studio</h1>
           </div>
           <StepTracker

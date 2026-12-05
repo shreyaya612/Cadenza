@@ -94,7 +94,7 @@ export default function CorrectStep({ original, initial, confidences, previewUrl
     >
       <div className="step-header">
         <div>
-          <span className="eyebrow eyebrow-gold">Step 02 / Notation Review</span>
+          <span className="eyebrow eyebrow-sienna">Step 02 / Notation Review</span>
           <h2>Review &amp; correct predictions</h2>
           <p className="hint">
             {flaggedIndices.length > 0

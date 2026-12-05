@@ -62,7 +62,7 @@ export default function PlaybackStep({
     >
       <div className="step-header">
         <div>
-          <span className="eyebrow eyebrow-gold">Step 03 / Performance Studio</span>
+          <span className="eyebrow eyebrow-sienna">Step 03 / Performance Studio</span>
           <h2>Listen &amp; shape your performance</h2>
           <p className="hint">
             Adjust tempo or transpose key below — Cadenza re-generates the underlying MIDI

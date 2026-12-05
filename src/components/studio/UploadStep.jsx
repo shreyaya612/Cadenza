@@ -130,7 +130,7 @@ export default function UploadStep({
     >
       <div className="step-header">
         <div>
-          <span className="eyebrow eyebrow-gold">Step 01 / Score Input</span>
+          <span className="eyebrow eyebrow-sienna">Step 01 / Score Input</span>
           <h2>Upload piano sheet music</h2>
           <p className="hint">
             {selectedSampleTitle
