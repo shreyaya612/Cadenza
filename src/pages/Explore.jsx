@@ -12,67 +12,6 @@ import Button from '../components/ui/Button.jsx'
 const ease = [0.16, 1, 0.3, 1]
 const CAN_SYNTHESIZE_PREVIEW = import.meta.env.VITE_USE_MOCK !== 'false'
 
-function ExploreHeroArt() {
-  return (
-    <div className="explore-hero-art" aria-hidden="true">
-      <svg viewBox="0 0 1440 460" preserveAspectRatio="xMidYMid slice" className="explore-hero-svg">
-        <defs>
-          <linearGradient id="expSky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#080c1a" />
-            <stop offset="55%" stopColor="#1b2048" />
-            <stop offset="100%" stopColor="#5b152a" />
-          </linearGradient>
-          <radialGradient id="expAura" cx="76%" cy="48%" r="42%">
-            <stop offset="0%" stopColor="#f2da9f" stopOpacity="0.45" />
-            <stop offset="45%" stopColor="#e25445" stopOpacity="0.24" />
-            <stop offset="100%" stopColor="#192246" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <rect width="1440" height="460" fill="url(#expSky)" />
-        <rect width="1440" height="460" fill="url(#expAura)" />
-
-        {/* Sweeping twilight staff ribbons */}
-        {[0, 1, 2, 3, 4].map((line) => (
-          <path
-            key={line}
-            d={`M-20 ${200 + line * 16} Q 420 ${130 + line * 14}, 880 ${220 + line * 13} T 1480 ${170 + line * 14}`}
-            fill="none"
-            stroke="#c4bfe6"
-            strokeOpacity={0.18 - line * 0.02}
-            strokeWidth="1.2"
-          />
-        ))}
-
-        {/* Distant velvet hills */}
-        <path
-          d="M0 370 Q 340 290, 700 350 T 1440 315 L 1440 460 L 0 460 Z"
-          fill="#1b112c"
-          opacity="0.9"
-        />
-        <path
-          d="M0 405 Q 480 345, 960 398 T 1440 378 L 1440 460 L 0 460 Z"
-          fill="#0d1124"
-        />
-
-        {/* Illuminated conservatory archway & musical notes */}
-        <g transform="translate(1050 112)">
-          <circle cx="96" cy="96" r="84" fill="#dfba70" fillOpacity="0.12" />
-          <path
-            d="M36 220 L36 106 A60 60 0 0 1 156 106 L156 220"
-            fill="none"
-            stroke="#dfba70"
-            strokeOpacity="0.35"
-            strokeWidth="1.5"
-          />
-          <text x="64" y="156" fill="#f2da9f" opacity="0.72" fontSize="92" fontFamily="Georgia, serif">
-            𝄞
-          </text>
-        </g>
-      </svg>
-    </div>
-  )
-}
-
 export default function Explore() {
   const navigate = useNavigate()
   const [category, setCategory] = useState('All')
@@ -188,36 +127,42 @@ export default function Explore() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.35 }}
+      transition={{ duration: 0.3 }}
     >
-      {/* Illustrated Musical Hero */}
-      <section className="explore-hero">
-        <ExploreHeroArt />
-        <div className="explore-hero-scrim" aria-hidden="true" />
-        <div className="container explore-hero-inner">
-          <span className="eyebrow eyebrow-gold">Curated Collections</span>
-          <h1>
-            Explore <em>piano scores</em> ready to awaken.
-          </h1>
-          <p className="page-hero-lead">
-            Browse Classical, Romantic, and Contemporary piano passages. Audition a phrase
-            or send any score directly into the Studio to inspect symbols, adjust tempo,
-            transpose keys, and export files.
-          </p>
-          <div className="explore-hero-actions">
-            <Button to="/studio" size="lg">
-              Upload Your Own Score
-            </Button>
+      {/* Burnt Sienna & Coral Editorial Hero */}
+      <section className="explore-editorial-hero">
+        <div className="container explore-hero-grid">
+          <div className="explore-hero-copy">
+            <span className="eyebrow eyebrow-ivory">Curated Piano Collections</span>
+            <h1>
+              Scores ready to <em>listen</em> &amp; reshape.
+            </h1>
+            <p className="explore-hero-lead">
+              Browse Classical, Romantic, and Contemporary piano passages. Audition a phrase
+              directly or send any piece straight into Cadenza Studio.
+            </p>
+            <div className="hero-actions">
+              <Button to="/studio" variant="espresso" size="lg">
+                Upload Your Own Score
+              </Button>
+            </div>
+          </div>
+
+          <div className="explore-hero-photo">
+            <img
+              src="/images/piano-craft.jpg"
+              alt="Acoustic piano hammers, strings, and manuscript sheets"
+            />
           </div>
         </div>
       </section>
 
-      {/* Curated Collection Grid (Warm Ivory) */}
+      {/* Curated Collection on Warm Ivory */}
       <section className="section section-ivory">
         <div className="container">
           <div className="explore-toolbar">
             <div>
-              <span className="eyebrow eyebrow-burgundy">Repertoire Library</span>
+              <span className="eyebrow eyebrow-sienna">Repertoire Library</span>
               <h2>Choose a piece to audition or edit</h2>
             </div>
 
@@ -254,10 +199,10 @@ export default function Explore() {
                 <motion.article
                   key={sample.id}
                   className="score-card"
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
-                  transition={{ delay: (idx % 3) * 0.06, duration: 0.5, ease }}
+                  transition={{ delay: (idx % 3) * 0.05, duration: 0.45, ease }}
                 >
                   <div className="score-card-preview">
                     {previewUrls[sample.id] ? (
@@ -329,19 +274,19 @@ export default function Explore() {
         </div>
       </section>
 
-      {/* Twilight Invitation */}
-      <section className="section section-twilight">
+      {/* Earth Brown Invitation */}
+      <section className="section section-brown">
         <div className="container">
           <div className="explore-cta-box">
             <div>
-              <span className="eyebrow eyebrow-gold">Your Own Sheet Music</span>
+              <span className="eyebrow eyebrow-ivory">Your Own Sheet Music</span>
               <h2>Have a printed score on your piano stand?</h2>
               <p>
                 Bring any PNG or JPEG photograph into Cadenza Studio to extract symbols,
                 refine uncertain notes, and render expressive piano playback.
               </p>
             </div>
-            <Button to="/studio" size="lg">
+            <Button to="/studio" variant="ivory" size="lg">
               Open Studio →
             </Button>
           </div>
