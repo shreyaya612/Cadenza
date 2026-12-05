@@ -1,47 +1,29 @@
 :root {
-  /* Musical Fantasy Palette */
-  --navy-abyss: #080c1a;
-  --navy-deep: #0f162e;
-  --navy-mid: #192246;
-  --navy-surface: #141c38;
+  /* Primary Brand & Surface Palette */
+  --coral: #E85B40;
+  --coral-deep: #D2492F;
+  --sienna: #913F28;
+  --ivory: #F4E9D5;
+  --ivory-light: #FAF3E6;
+  --ivory-deep: #EADAC0;
+  --brown: #854B25;
+  --olive: #73745A;
+  --olive-light: #87886C;
+  --espresso: #292322;
+  --espresso-deep: #1E1918;
 
-  /* Signature Burgundy & Wine Red */
-  --burgundy-deep: #460d1c;
-  --burgundy: #6f162c;
-  --wine-rich: #94203b;
-  --wine-glow: rgba(148, 32, 59, 0.32);
+  /* Derived Tonal Borders & Surfaces (strictly from the 6 palette hues) */
+  --ink: #292322;
+  --ink-muted: rgba(41, 35, 34, 0.72);
+  --ink-subtle: rgba(41, 35, 34, 0.54);
+  --border-light: rgba(41, 35, 34, 0.14);
+  --border-strong: rgba(41, 35, 34, 0.28);
+  --border-ivory: rgba(244, 233, 213, 0.22);
 
-  /* Interactive Coral / Red Accents */
-  --coral: #e25445;
-  --coral-bright: #f27263;
-  --coral-soft: rgba(226, 84, 69, 0.16);
-
-  /* Atmospheric Lavender & Indigo */
-  --indigo-deep: #252552;
-  --indigo-mid: #3a3772;
-  --lavender-muted: #8b86b8;
-  --lavender-soft: #c4bfe6;
-
-  /* Warm Ivory & Cream (Readable Light Sections) */
-  --ivory: #faf5ec;
-  --cream: #f1e7d7;
-  --cream-card: #fffaf2;
-  --cream-border: #e2d5c1;
-  --ink-dark: #14182e;
-  --ink-muted: #4f5470;
-
-  /* Soft Gold Highlights */
-  --gold: #dfba70;
-  --gold-soft: #f2da9f;
-  --gold-muted: rgba(223, 186, 112, 0.25);
-
-  /* Semantic */
-  --success: #368762;
-  --success-soft: rgba(54, 135, 98, 0.14);
-  --warning: #d88332;
-  --warning-soft: rgba(216, 131, 50, 0.16);
-  --error: #d44747;
-  --error-soft: rgba(212, 71, 71, 0.14);
+  /* Semantic Status (tuned to palette) */
+  --status-ok: #73745A;
+  --status-warn: #E85B40;
+  --status-error: #913F28;
 
   /* Typography */
   --font-display: 'Playfair Display', Georgia, serif;
@@ -54,13 +36,12 @@
   --space-md: 1.75rem;
   --space-lg: 3rem;
   --space-xl: 5.5rem;
-  --radius-sm: 6px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
 
   /* Elevation & Motion */
-  --shadow-dark: 0 22px 54px rgba(6, 9, 22, 0.45);
-  --shadow-light: 0 14px 36px rgba(20, 24, 46, 0.08);
-  --shadow-coral: 0 10px 28px rgba(226, 84, 69, 0.32);
+  --shadow-card: 0 12px 32px rgba(41, 35, 34, 0.08);
+  --shadow-deep: 0 22px 48px rgba(41, 35, 34, 0.18);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
