@@ -37,11 +37,11 @@ export default function Waveform({ analyserRef, playing = false, height = 160, r
       canvas.height = h * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       grad = ctx.createLinearGradient(0, 0, width, 0)
-      grad.addColorStop(0, '#6f162c')
-      grad.addColorStop(0.28, '#e25445')
-      grad.addColorStop(0.5, '#dfba70')
-      grad.addColorStop(0.72, '#e25445')
-      grad.addColorStop(1, '#6f162c')
+      grad.addColorStop(0, '#913F28')
+      grad.addColorStop(0.28, '#E85B40')
+      grad.addColorStop(0.5, '#F4E9D5')
+      grad.addColorStop(0.72, '#E85B40')
+      grad.addColorStop(1, '#913F28')
     }
 
     resize()
@@ -102,7 +102,7 @@ export default function Waveform({ analyserRef, playing = false, height = 160, r
 
       // Subtle resting staff horizon line
       const midY = h / 2
-      ctx.strokeStyle = 'rgba(223, 186, 112, 0.22)'
+      ctx.strokeStyle = 'rgba(244, 233, 213, 0.22)'
       ctx.lineWidth = 1
       ctx.beginPath()
       ctx.moveTo(0, midY)

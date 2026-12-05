@@ -185,24 +185,24 @@ export function drawScoreCanvas(sample, width = 920, height = 260) {
   const g = c.getContext('2d')
 
   // Warm ivory score paper
-  g.fillStyle = '#faf5ec'
+  g.fillStyle = '#F4E9D5'
   g.fillRect(0, 0, width, height)
 
   // Subtle top accent border
-  g.fillStyle = '#6f162c'
+  g.fillStyle = '#E85B40'
   g.fillRect(0, 0, width, 4)
 
   // Title & composer engraving
-  g.fillStyle = '#14182e'
+  g.fillStyle = '#292322'
   g.font = 'bold 17px Georgia, serif'
   g.fillText(sample.title, 36, 38)
 
-  g.fillStyle = '#6f162c'
+  g.fillStyle = '#913F28'
   g.font = 'italic 13px Georgia, serif'
   g.fillText(`${sample.composer} · ${sample.meter}`, 36, 58)
 
   // Five staff lines
-  g.strokeStyle = '#192246'
+  g.strokeStyle = '#292322'
   g.lineWidth = 1.6
   for (let i = 0; i < 5; i++) {
     const y = 96 + i * 18
@@ -213,7 +213,7 @@ export function drawScoreCanvas(sample, width = 920, height = 260) {
   }
 
   // Treble clef glyph & meter
-  g.fillStyle = '#14182e'
+  g.fillStyle = '#292322'
   g.font = '64px Georgia, serif'
   g.fillText('𝄞', 40, 162)
 
@@ -233,14 +233,14 @@ export function drawScoreCanvas(sample, width = 920, height = 260) {
     const isHollow = n.dur <= 2
 
     if (n.sharp || n.flat) {
-      g.fillStyle = '#6f162c'
+      g.fillStyle = '#913F28'
       g.font = '18px Georgia, serif'
       g.fillText(n.sharp ? '♯' : '♭', x - 22, y + 6)
     }
 
     // Ledger line for middle C or high A
     if (n.step === 'c' || n.step === 'a5') {
-      g.strokeStyle = '#192246'
+      g.strokeStyle = '#292322'
       g.lineWidth = 1.5
       g.beginPath()
       g.moveTo(x - 16, y)
@@ -252,16 +252,16 @@ export function drawScoreCanvas(sample, width = 920, height = 260) {
     g.beginPath()
     g.ellipse(x, y, 9.5, 7, -0.3, 0, Math.PI * 2)
     if (isHollow) {
-      g.strokeStyle = '#14182e'
+      g.strokeStyle = '#292322'
       g.lineWidth = 2.2
       g.stroke()
     } else {
-      g.fillStyle = '#14182e'
+      g.fillStyle = '#292322'
       g.fill()
     }
 
     // Stem
-    g.strokeStyle = '#14182e'
+    g.strokeStyle = '#292322'
     g.lineWidth = 1.8
     const stemDown = y <= 132
     g.beginPath()
@@ -289,7 +289,7 @@ export function drawScoreCanvas(sample, width = 920, height = 260) {
 
     // Dot
     if (n.dot) {
-      g.fillStyle = '#14182e'
+      g.fillStyle = '#292322'
       g.beginPath()
       g.arc(x + 15, y - 2, 2.6, 0, Math.PI * 2)
       g.fill()
@@ -298,7 +298,7 @@ export function drawScoreCanvas(sample, width = 920, height = 260) {
     // Measure barline every 4 notes
     if (idx % 4 === 3 && idx < notes.length - 1) {
       const bx = x + stepX * 0.52
-      g.strokeStyle = 'rgba(25, 34, 70, 0.55)'
+      g.strokeStyle = 'rgba(41, 35, 34, 0.5)'
       g.lineWidth = 1.4
       g.beginPath()
       g.moveTo(bx, 96)
@@ -308,7 +308,7 @@ export function drawScoreCanvas(sample, width = 920, height = 260) {
   })
 
   // Closing double barline
-  g.strokeStyle = '#192246'
+  g.strokeStyle = '#292322'
   g.lineWidth = 1.5
   g.beginPath()
   g.moveTo(width - 42, 96)

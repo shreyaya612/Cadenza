@@ -1,8 +1,7 @@
-// Subtle atmospheric twilight wash and fine grain (static, lightweight, zero distraction).
+// Minimal warm paper grain layer — no moving or glowing background elements.
 export default function Ambient() {
   return (
     <div className="ambient" aria-hidden="true">
-      <div className="ambient-wash" />
       <div className="grain" />
     </div>
   )

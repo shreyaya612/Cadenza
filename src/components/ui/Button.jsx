@@ -4,9 +4,18 @@ import { Link } from 'react-router-dom'
 const MotionLink = (motion.create || motion)(Link)
 
 const press = {
-  whileHover: { y: -2, scale: 1.015 },
-  whileTap: { scale: 0.98 },
-  transition: { type: 'spring', stiffness: 420, damping: 26 },
+  whileHover: { y: -2 },
+  whileTap: { scale: 0.985 },
+  transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] },
+}
+
+const VARIANT_MAP = {
+  primary: 'btn-coral',
+  coral: 'btn-coral',
+  espresso: 'btn-espresso',
+  ivory: 'btn-ivory',
+  'outline-ivory': 'btn-outline-ivory',
+  ghost: 'btn-ghost',
 }
 
 export default function Button({
@@ -20,15 +29,7 @@ export default function Button({
   className = '',
   ariaLabel,
 }) {
-  const variantClass =
-    variant === 'primary'
-      ? 'btn-primary'
-      : variant === 'secondary'
-      ? 'btn-secondary'
-      : variant === 'light'
-      ? 'btn-light'
-      : 'btn-ghost'
-
+  const variantClass = VARIANT_MAP[variant] || 'btn-coral'
   const sizeClass = size === 'sm' ? 'btn-sm' : size === 'lg' ? 'btn-lg' : ''
   const fullClass = ['btn', variantClass, sizeClass, className].filter(Boolean).join(' ')
 
