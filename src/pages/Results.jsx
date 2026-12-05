@@ -9,7 +9,6 @@ const formatMetric = (value, suffix = '') =>
   value === null || value === undefined ? 'Unavailable' : `${value}${suffix}`
 
 const hasValue = (value) => value !== null && value !== undefined
-
 const SESSION_KEY = 'cadenza_last_session'
 
 export default function Results() {
@@ -61,28 +60,28 @@ export default function Results() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.35 }}
+      transition={{ duration: 0.3 }}
     >
-      {/* Hero */}
-      <section className="page-hero">
+      {/* Espresso Header */}
+      <section className="subpage-espresso-hero">
         <div className="container">
-          <span className="eyebrow eyebrow-gold">Technical Documentation / Evaluation</span>
+          <span className="eyebrow eyebrow-coral">Technical Documentation / Evaluation</span>
           <h1>
             Model benchmarks across <em>recognition</em> and <em>synthesis.</em>
           </h1>
-          <p className="page-hero-lead">
+          <p className="subpage-hero-lead">
             Technical evaluation reference documenting Optical Music Recognition accuracy,
             audio synthesis listening scores, and your local Studio conversion summary.
           </p>
         </div>
       </section>
 
-      {/* SECTION 1: MODEL EVALUATION — SYMBOL & NOTE ACCURACY (IVORY) */}
+      {/* SECTION 1: MODEL EVALUATION (IVORY) */}
       <section className="section section-ivory">
         <div className="container">
           <div className="section-split-head">
             <div>
-              <span className="eyebrow eyebrow-burgundy">01 / Model Evaluation</span>
+              <span className="eyebrow eyebrow-sienna">01 / Model Evaluation</span>
               <h2>Optical Music Recognition Accuracy</h2>
             </div>
             <span className={'status-pill ' + (hasOmrBenchmarks ? 'is-ready' : 'is-pending')}>
@@ -95,10 +94,10 @@ export default function Results() {
               <motion.article
                 key={m.label}
                 className="eval-card"
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.06, duration: 0.5, ease }}
+                transition={{ delay: i * 0.05, duration: 0.45, ease }}
               >
                 <div className="eval-card-head">
                   <span className="eval-label">{m.label}</span>
@@ -117,17 +116,14 @@ export default function Results() {
             ))}
           </div>
 
-          {/* Model Comparison Visual + Table */}
           <div className="comparison-panel">
             <div className="comparison-header">
-              <div>
-                <h3>Architecture Comparison</h3>
-                <p>
-                  <strong>Symbol Error Rate (SER)</strong> measures individual symbol
-                  mistakes; <strong>Sequence Error Rate</strong> measures how often an
-                  entire line of notation contains an error. Lower is better.
-                </p>
-              </div>
+              <h3>Architecture Comparison</h3>
+              <p>
+                <strong>Symbol Error Rate (SER)</strong> measures individual symbol
+                mistakes; <strong>Sequence Error Rate</strong> measures how often an
+                entire line of notation contains an error. Lower is better.
+              </p>
             </div>
 
             <div className="comparison-layout">
@@ -142,7 +138,7 @@ export default function Results() {
                     </div>
                     <div className="chart-track" aria-hidden="true">
                       <div
-                        className="chart-fill chart-fill-coral"
+                        className="chart-fill"
                         style={{ width: hasValue(row.ser) ? `${Math.min(100, row.ser)}%` : '0%' }}
                       />
                     </div>
@@ -151,8 +147,7 @@ export default function Results() {
                 {!hasOmrBenchmarks && (
                   <p className="chart-empty-note">
                     Benchmark chart bars will render automatically once evaluation outputs
-                    are supplied in <code>src/config/results.js</code>. No estimated or
-                    synthetic numbers are shown.
+                    are supplied in <code>src/config/results.js</code>.
                   </p>
                 )}
               </div>
@@ -185,12 +180,12 @@ export default function Results() {
         </div>
       </section>
 
-      {/* SECTION 2: AUDIO QUALITY EVALUATION (TWILIGHT NAVY) */}
-      <section className="section section-twilight">
+      {/* SECTION 2: AUDIO QUALITY EVALUATION (OLIVE) */}
+      <section className="section section-olive">
         <div className="container">
           <div className="section-split-head section-split-light">
             <div>
-              <span className="eyebrow eyebrow-gold">02 / Audio Quality Evaluation</span>
+              <span className="eyebrow eyebrow-ivory">02 / Audio Quality Evaluation</span>
               <h2>Listening &amp; Expressive Rendering</h2>
             </div>
             <span className={'status-pill ' + (hasAudioBenchmarks ? 'is-ready' : 'is-pending-dark')}>
@@ -245,15 +240,15 @@ export default function Results() {
         </div>
       </section>
 
-      {/* SECTION 3: USER CONVERSION & AUDIO PLAYBACK INFO (CREAM) */}
-      <section className="section section-cream">
+      {/* SECTION 3: USER SESSION SUMMARY (IVORY) */}
+      <section className="section section-ivory">
         <div className="container">
           <div className="section-split-head">
             <div>
-              <span className="eyebrow eyebrow-burgundy">03 / Individual Conversion Summary</span>
+              <span className="eyebrow eyebrow-sienna">03 / Individual Conversion Summary</span>
               <h2>Your Latest Studio Session</h2>
             </div>
-            <Button to="/studio" size="sm">
+            <Button to="/studio" variant="coral" size="sm">
               Open Studio
             </Button>
           </div>
@@ -291,11 +286,12 @@ export default function Results() {
                 <h3>No score converted in this browser session yet</h3>
                 <p>
                   Process a sheet music image in the Studio to inspect your personal symbol
-                  counts, flagged corrections, and rendered audio settings here — kept
-                  separate from model benchmarks.
+                  counts, flagged corrections, and rendered audio settings here.
                 </p>
               </div>
-              <Button to="/studio">Convert a Score →</Button>
+              <Button to="/studio" variant="coral">
+                Convert a Score →
+              </Button>
             </div>
           )}
         </div>
